@@ -14,7 +14,9 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Rust Toolchain
-        uses: dtolnay/rust-toolchain@nightly
+        run: rustup install ${TOOLCHAIN} && rustup default ${TOOLCHAIN}
+        env:
+          TOOLCHAIN: nightly
 
       - name: Run Rust Format
         run: ./x fmt --check

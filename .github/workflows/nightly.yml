@@ -16,11 +16,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - uses: dtolnay/rust-toolchain@master
-        with:
+      - run: rustup install ${TOOLCHAIN} -c ${COMPONENTS} && rustup default ${TOOLCHAIN}
+        env:
           # Note that the downloaded version is dated 2025-08-09.
-          toolchain: nightly-2025-08-10
-          components: rust-src
+          TOOLCHAIN: nightly-2025-08-10
+          COMPONENTS: rust-src
       - run: ./x test
 
   latest:
@@ -28,7 +28,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - uses: dtolnay/rust-toolchain@nightly
-        with:
-          components: rust-src
+      - run: rustup install ${TOOLCHAIN} -c ${COMPONENTS} && rustup default ${TOOLCHAIN}
+        env:
+          TOOLCHAIN: nightly
+          COMPONENTS: rust-src
       - run: ./x test
