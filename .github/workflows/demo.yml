@@ -9,6 +9,8 @@ on:
     paths:
       - demo/**
 
+permissions: {}
+
 jobs:
   check_demo:
     runs-on: ubuntu-latest

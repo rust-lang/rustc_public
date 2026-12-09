@@ -6,6 +6,8 @@ on:
   workflow_dispatch:     # Allow manual dispatching
   pull_request:
 
+permissions: {}
+
 defaults:
   run:
     shell: bash
