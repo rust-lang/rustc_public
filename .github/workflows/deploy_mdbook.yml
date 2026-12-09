@@ -28,7 +28,7 @@ jobs:
           retention-days: "3"
 
       - name: Deploy Book
-        uses: JamesIves/github-pages-deploy-action@v4
+        uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0
         if: ${{ github.event_name == 'push' && startsWith('refs/heads/main', github.ref) }}
         with:
           branch: gh-pages
